@@ -1,42 +1,266 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050505">
+    <meta name="description" content="Rafael Cunha — Desenvolvedor Web & PWA, entusiasta de Agentes de IA. Portfólio e links.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script defer src="script.js"></script>
     <link rel="shortcut icon" type="image/x-icon" href="images/favicon.ico">
-    <title>Rafael Cunha</title>
+    <title>Rafael Cunha // Dev & AI</title>
 </head>
 <body>
-    <img src="images/me.png" alt="Foto de Rafael Cunha">
-    <h1><a href="habitos.html">Rafael Cunha</a></h1>
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="grid-bg" aria-hidden="true"></div>
 
-    <hr>
+    <main class="container">
+        <!-- Top HUD Bar -->
+        <header class="hud-bar">
+            <div class="hud-actions">
+                <button id="nfc-trigger" class="nfc-pill hidden" type="button" aria-haspopup="dialog" aria-controls="nfc-modal">
+                    <span class="nfc-cross" aria-hidden="true">+</span>
+                    <span class="mono" data-i18n="nfcPill">EMERGÊNCIA</span>
+                </button>
+                <div class="lang-switch" role="group" aria-label="Language">
+                    <button type="button" class="lang-btn" data-lang="pt">PT</button>
+                    <span class="lang-sep">/</span>
+                    <button type="button" class="lang-btn" data-lang="en">EN</button>
+                </div>
+            </div>
+        </header>
 
-    <h2>My Links:</h2>
-    <a href="javascript:void(0)" id="yt" class="buttons" onclick="showHideLinks('yt-links')">YouTube</a>
+        <!-- Hero / Identity -->
+        <section class="hero card-frame">
+            <div class="hero-top">
+                <div class="avatar-wrap">
+                    <img src="images/me.jpg" alt="Rafael Cunha" class="avatar">
+                </div>
+                <div class="hero-info">
+                    <p class="eyebrow mono" data-i18n="eyebrow">// PORTFÓLIO &amp; LINKS</p>
+                    <h1>RAFAEL CUNHA</h1>
+                    <p class="role mono" data-i18n="role">Desenvolvedor Web (PWA) · Entusiasta de Agentes de IA</p>
+                </div>
+            </div>
 
-    <a href="https://www.youtube.com/@rafaelcuns" class="links yt-links">Rafael Cunha</a>
-    <a href="https://www.youtube.com/channel/UCZXEBTBNwmdsvPNQFtRzZ6w" class="links yt-links">Rafael Cun</a>
-    <a href="https://www.youtube.com/@RafaelCraftPE" class="links yt-links">Pulga Colorida Minecraft</a>
-    <a href="https://www.youtube.com/@pulg4coloridalol145" class="links yt-links">Pulga Colorida League of Legends</a>
-    
-    <a class="buttons" href="https://www.instagram.com/rafaelcuns/" id="it">Instagram</a>
-    <a class="buttons" href="https://github.com/rafaelcuns" id="git">GitHub</a>
-    <a class="buttons" href="https://musescore.com/user/69686638" id="muse">MuseScore</a>
-    <a class="buttons" href="https://discordapp.com/users/407519743432720387" id="dd">Discord</a>
-    <a class="buttons" href="https://www.skoob.com.br/usuario/9835052" id="sk">Skoob</a>
-    <a class="buttons" href="https://twitter.com/pulgalol" id="tt">Twitter</a>
-    <a class="buttons" href="https://myanimelist.net/animelist/rafaelcun?status=7&order=4&order2=0" id="mal">My Anime List</a>
-    <a class="buttons" href="https://www.twitch.tv/pulgcolorida" id="tw">Twitch</a>
-    <a class="buttons" href="https://www.tiktok.com/@rafaelcuns" id="tk">TikTok</a>
-    <a class="buttons" href="https://www.facebook.com/people/Rafael-Cunha/100013684059014/" id="fb">Facebook</a>
-    <a href="javascript:void(0)" id="random" class="buttons" onclick="showHideLinks('random-links')">Other links 👇</a>
+            <p class="bio" data-i18n="bio">
+                Focado em aplicações web modernas e Progressive Web Apps (PWA), integrando fluxos com agentes de IA para construir software rápido e funcional. Graduando em Ciência da Computação (UFF) e Técnico em Informática (IFRJ).
+            </p>
 
-    <a href="https://scratch.mit.edu/projects/581485142" class="links random-links">My first game in Scratch</a>
-    <a href="https://www.roblox.com/users/952036190/profile" class="links random-links">Roblox</a>
-    <span></span>
+            <div class="stack-tags mono" aria-label="Tech stack">
+                <span>PWA</span>
+                <span>AI Agents</span>
+                <span>JavaScript</span>
+                <span>Python</span>
+                <span>Linux</span>
+                <span>Git</span>
+                <span>Arduino</span>
+            </div>
+
+            <div class="quick-actions">
+                <a href="https://github.com/rafaelcuns" target="_blank" rel="noopener noreferrer" class="btn btn-primary mono">
+                    GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/rafaelcuns/" target="_blank" rel="noopener noreferrer" class="btn mono">
+                    LinkedIn
+                </a>
+                <a href="mailto:rafaelcunhasiqueira.br@gmail.com" class="btn mono">
+                    Email
+                </a>
+            </div>
+        </section>
+
+        <div class="desktop-layout">
+            <div class="desktop-main">
+                <!-- Education / Background -->
+                <section class="section" aria-labelledby="bg-heading">
+                    <div class="section-head">
+                        <h2 id="bg-heading" class="mono" data-i18n="bgTitle">01 // FORMAÇÃO &amp; ATUAÇÃO</h2>
+                    </div>
+
+                    <div class="card-frame edu-list">
+                        <div class="edu-item">
+                            <span class="edu-marker mono">[01]</span>
+                            <div>
+                                <strong data-i18n="edu1Title">Ciência da Computação — UFF</strong>
+                                <p class="muted" data-i18n="edu1Desc">Graduação em andamento · Universidade Federal Fluminense</p>
+                            </div>
+                        </div>
+                        <div class="edu-item">
+                            <span class="edu-marker mono">[02]</span>
+                            <div>
+                                <strong data-i18n="edu2Title">Técnico em Informática — IFRJ</strong>
+                                <p class="muted" data-i18n="edu2Desc">Instituto Federal do Rio de Janeiro</p>
+                            </div>
+                        </div>
+                        <div class="edu-item">
+                            <span class="edu-marker mono">[03]</span>
+                            <div>
+                                <strong data-i18n="edu3Title">Projetos Maker com Arduino</strong>
+                                <p class="muted" data-i18n="edu3Desc">Ajudante técnico no desenvolvimento de protótipos e hardware</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Projects -->
+                <section class="section" aria-labelledby="projects-heading">
+                    <div class="section-head">
+                        <h2 id="projects-heading" class="mono" data-i18n="projectsTitle">02 // PROJETOS</h2>
+                        <a href="https://github.com/rafaelcuns?tab=repositories" target="_blank" rel="noopener noreferrer" class="section-link mono" data-i18n="viewAll">
+                            ver todos →
+                        </a>
+                    </div>
+
+                    <div class="projects-grid">
+                        <a href="https://github.com/rafaelcuns/TCC-IFRJ-CNIT" target="_blank" rel="noopener noreferrer" class="project-card card-frame">
+                            <div class="project-head">
+                                <span class="project-title" data-i18n="proj1Title">Totem de Acessibilidade em Libras</span>
+                                <span class="project-tag mono">TCC · IFRJ</span>
+                            </div>
+                            <p class="project-desc" data-i18n="proj1Desc">
+                                Totem interativo de acessibilidade e informação em Língua Brasileira de Sinais desenvolvido como Trabalho de Conclusão de Curso.
+                            </p>
+                            <span class="project-url mono">github.com/rafaelcuns/TCC-IFRJ-CNIT ↗</span>
+                        </a>
+
+                        <a href="https://github.com/rafaelcuns/pykey" target="_blank" rel="noopener noreferrer" class="project-card card-frame">
+                            <div class="project-head">
+                                <span class="project-title" data-i18n="proj2Title">pykey — Keylogger em Python</span>
+                                <span class="project-tag mono">Python · Sec</span>
+                            </div>
+                            <p class="project-desc" data-i18n="proj2Desc">
+                                Ferramenta de estudo em Python com captura de eventos e envio automatizado via serviço de e-mail.
+                            </p>
+                            <span class="project-url mono">github.com/rafaelcuns/pykey ↗</span>
+                        </a>
+
+                        <a href="https://youtu.be/OqSbZnTPFL4" target="_blank" rel="noopener noreferrer" class="project-card card-frame">
+                            <div class="project-head">
+                                <span class="project-title" data-i18n="proj3Title">Campus Car (iOS)</span>
+                                <span class="project-tag mono">iOS · TIC</span>
+                            </div>
+                            <p class="project-desc" data-i18n="proj3Desc">
+                                Aplicativo de carona interno para campus universitário desenvolvido no projeto Novos Negócios em TIC.
+                            </p>
+                            <span class="project-url mono">youtu.be/OqSbZnTPFL4 ↗</span>
+                        </a>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Links -->
+            <aside class="desktop-aside">
+                <section class="section" aria-labelledby="links-heading">
+                    <div class="section-head">
+                        <h2 id="links-heading" class="mono" data-i18n="linksTitle">03 // LINKS</h2>
+                    </div>
+
+                    <div class="links-stack">
+                        <!-- YouTube Accordion -->
+                        <div class="accordion">
+                            <button type="button" class="link-row accordion-btn" data-target="yt-links" aria-expanded="false">
+                                <span class="link-label">YouTube</span>
+                                <span class="link-meta mono" data-i18n="ytMeta">4 canais [+]</span>
+                            </button>
+                            <div id="yt-links" class="sub-links" hidden>
+                                <a href="https://www.youtube.com/@rafaelcuns" target="_blank" rel="noopener noreferrer" class="sub-link">↳ Rafael Cunha</a>
+                                <a href="https://www.youtube.com/channel/UCZXEBTBNwmdsvPNQFtRzZ6w" target="_blank" rel="noopener noreferrer" class="sub-link">↳ Rafael Cun</a>
+                                <a href="https://www.youtube.com/@RafaelCraftPE" target="_blank" rel="noopener noreferrer" class="sub-link">↳ Pulga Colorida Minecraft</a>
+                                <a href="https://www.youtube.com/@pulg4coloridalol145" target="_blank" rel="noopener noreferrer" class="sub-link">↳ Pulga Colorida League of Legends</a>
+                            </div>
+                        </div>
+
+                        <a href="https://www.instagram.com/rafaelcuns/" target="_blank" rel="noopener noreferrer" class="link-row">
+                            <span class="link-label">Instagram</span>
+                            <span class="link-meta mono">@rafaelcuns ↗</span>
+                        </a>
+
+                        <a href="https://github.com/rafaelcuns" target="_blank" rel="noopener noreferrer" class="link-row">
+                            <span class="link-label">GitHub</span>
+                            <span class="link-meta mono">@rafaelcuns ↗</span>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/rafaelcuns/" target="_blank" rel="noopener noreferrer" class="link-row">
+                            <span class="link-label">LinkedIn</span>
+                            <span class="link-meta mono">/in/rafaelcuns ↗</span>
+                        </a>
+
+                        <a href="mailto:rafaelcunhasiqueira.br@gmail.com" class="link-row">
+                            <span class="link-label">Email</span>
+                            <span class="link-meta mono">rafaelcunhasiqueira.br@gmail.com ↗</span>
+                        </a>
+
+                        <!-- Other Links Accordion -->
+                        <div class="accordion">
+                            <button type="button" class="link-row accordion-btn" data-target="other-links" aria-expanded="false">
+                                <span class="link-label" data-i18n="otherLinksLabel">Outros links</span>
+                                <span class="link-meta mono">[+]</span>
+                            </button>
+                            <div id="other-links" class="sub-links" hidden>
+                                <a href="https://musescore.com/user/69686638" target="_blank" rel="noopener noreferrer" class="sub-link">↳ MuseScore</a>
+                                <a href="https://discordapp.com/users/407519743432720387" target="_blank" rel="noopener noreferrer" class="sub-link">↳ Discord</a>
+                                <a href="https://www.skoob.com.br/usuario/9835052" target="_blank" rel="noopener noreferrer" class="sub-link">↳ Skoob</a>
+                                <a href="https://twitter.com/pulgalol" target="_blank" rel="noopener noreferrer" class="sub-link">↳ Twitter / X</a>
+                                <a href="https://myanimelist.net/animelist/rafaelcun?status=7&order=4&order2=0" target="_blank" rel="noopener noreferrer" class="sub-link">↳ MyAnimeList</a>
+                                <a href="https://www.twitch.tv/pulgcolorida" target="_blank" rel="noopener noreferrer" class="sub-link">↳ Twitch</a>
+                                <a href="https://www.tiktok.com/@rafaelcuns" target="_blank" rel="noopener noreferrer" class="sub-link">↳ TikTok</a>
+                                <a href="https://www.facebook.com/people/Rafael-Cunha/100013684059014/" target="_blank" rel="noopener noreferrer" class="sub-link">↳ Facebook</a>
+                                <a href="https://scratch.mit.edu/projects/581485142" target="_blank" rel="noopener noreferrer" class="sub-link" data-i18n="scratchLink">↳ Meu primeiro jogo Scratch</a>
+                                <a href="https://www.roblox.com/users/952036190/profile" target="_blank" rel="noopener noreferrer" class="sub-link">↳ Roblox</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </aside>
+        </div>
+
+        <!-- Footer with discreet hidden link to habitos.html -->
+        <footer class="footer mono">
+            <span>RAFAEL.CUNHA</span>
+            <span class="footer-sep">//</span>
+            <a href="habitos.html" class="hidden-node" title="SYS.LOG">NODE_02</a>
+        </footer>
+    </main>
+
+    <!-- Compact NFC Emergency Modal (only accessible when NFC mode is active) -->
+    <div id="nfc-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="nfc-modal-title">
+        <div class="modal-card card-frame">
+            <div class="modal-head">
+                <div class="modal-title-wrap">
+                    <span class="nfc-cross" aria-hidden="true">+</span>
+                    <h3 id="nfc-modal-title" class="mono" data-i18n="nfcModalTitle">FICHA DE EMERGÊNCIA // NFC</h3>
+                </div>
+                <button id="nfc-close" type="button" class="modal-close mono" aria-label="Fechar">×</button>
+            </div>
+
+            <div class="med-grid">
+                <div class="med-row">
+                    <span class="med-label mono" data-i18n="medNameLabel">NOME COMPLETO</span>
+                    <span class="med-value">Rafael Cunha Siqueira</span>
+                </div>
+                <div class="med-row">
+                    <span class="med-label mono" data-i18n="medBloodLabel">TIPO SANGUÍNEO</span>
+                    <span class="med-value mono highlight-val">O+</span>
+                </div>
+                <div class="med-row">
+                    <span class="med-label mono" data-i18n="medAllergyLabel">ALERGIAS</span>
+                    <span class="med-value" data-i18n="medAllergyValue">Corticoide</span>
+                </div>
+                <div class="med-row">
+                    <span class="med-label mono" data-i18n="medCondLabel">CONDIÇÃO MÉDICA</span>
+                    <span class="med-value" data-i18n="medCondValue">Glaucoma</span>
+                </div>
+                <div class="med-row">
+                    <span class="med-label mono" data-i18n="medInsLabel">PLANO DE SAÚDE</span>
+                    <span class="med-value">Appai / Unimed</span>
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
