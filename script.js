@@ -2,7 +2,7 @@ const translations = {
     pt: {
         nfcPill: "EMERGÊNCIA",
         eyebrow: "// PORTFÓLIO & LINKS",
-        role: "Desenvolvedor Web (PWA) · Entusiasta de Agentes de IA",
+        role: "Engenheiro de IA Full-Stack e de Sistemas Agenticos",
         bio: "Focado em aplicações web modernas e Progressive Web Apps (PWA), integrando fluxos com agentes de IA para construir software rápido e funcional. Graduando em Ciência da Computação (UFF) e Técnico em Informática (IFRJ).",
         projectsTitle: "02 // PROJETOS",
         viewAll: "ver todos →",
@@ -35,7 +35,7 @@ const translations = {
     en: {
         nfcPill: "EMERGENCY",
         eyebrow: "// PORTFOLIO & LINKS",
-        role: "Web Developer (PWA) · AI Agents Enthusiast",
+        role: "Full-Stack AI & Agentic Systems Engineer",
         bio: "Focused on modern web applications and Progressive Web Apps (PWA), leveraging AI agent workflows to build fast and functional software. Computer Science undergraduate (UFF) and IT Technician (IFRJ).",
         projectsTitle: "02 // PROJECTS",
         viewAll: "view all →",
@@ -145,20 +145,29 @@ function initAccordions(getCurrentLang) {
     });
 }
 
-function initNfcEmergency() {
+function syncUrlModes() {
     const params = new URLSearchParams(window.location.search);
     const hash = window.location.hash.toLowerCase();
+
     const isNfc = params.get("nfc") === "1" || params.get("mode") === "nfc" || hash === "#nfc" || hash === "#emergency";
+    const trigger = document.getElementById("nfc-trigger");
+    if (trigger) {
+        trigger.classList.toggle("hidden", !isNfc);
+    }
 
-    if (!isNfc) return;
+    const isOutros = params.get("outros") === "1" || hash === "#outros";
+    const extraLinks = document.getElementById("extra-links-accordion");
+    if (extraLinks) {
+        extraLinks.classList.toggle("hidden", !isOutros);
+    }
+}
 
+function initNfcEmergency() {
     const trigger = document.getElementById("nfc-trigger");
     const modal = document.getElementById("nfc-modal");
     const closeBtn = document.getElementById("nfc-close");
 
     if (!trigger || !modal || !closeBtn) return;
-
-    trigger.classList.remove("hidden");
 
     const openModal = () => {
         modal.classList.remove("hidden");
@@ -195,4 +204,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     initAccordions(() => currentLang);
     initNfcEmergency();
+    syncUrlModes();
+    window.addEventListener("hashchange", syncUrlModes);
 });
